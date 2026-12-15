@@ -1,11 +1,11 @@
 # Versões exigidas pelo projeto
 terraform {
-  required_version = ">= 1.0"
+  required_version = ">= 1.5.7"
 
   required_providers {
     aws = {
       source  = "hashicorp/aws"
-      version = ">= 6.28"
+      version = ">= 6.59"
     }
   }
 }
