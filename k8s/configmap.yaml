@@ -1,0 +1,9 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+ name: tomcat-config
+ namespace: homolog 
+data:
+ DB_HOST: "TROCAR_PELO_OUTPUT_rds_endpoint"
+ DB_PORT: "5432"
+ DB_NAME: "tomcat1_db"
