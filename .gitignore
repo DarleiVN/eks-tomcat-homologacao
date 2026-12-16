@@ -4,3 +4,6 @@
 *.tfstate.*
 *.tfvars
 !*.tfvars.example
+
+# Kubernetes: copia com a senha real
+k8s/secret.yaml
