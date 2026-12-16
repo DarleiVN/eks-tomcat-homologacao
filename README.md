@@ -77,6 +77,8 @@ Em produção, eu mudaria: NAT por AZ, RDS Multi-AZ, máquinas maiores, proteç�
 ## Estrutura do repositório
 
 ```
+.github/workflows/
+  validate.yml    # CI: fmt, validate e kubeconform a cada push
 terraform/
   versions.tf     # versões do Terraform e do provider AWS
   vpc.tf          # VPC, subnets públicas/privadas/banco, NAT (módulo oficial)
@@ -197,6 +199,12 @@ Resultado: `terraform validate` → `Success!` e kubeconform → `Valid: 6, Inva
 
 ---
 
+## Pipeline (CI)
+
+A cada push, o GitHub Actions (`.github/workflows/validate.yml`) roda `terraform fmt -check`, `terraform validate` e o kubeconform nos manifestos. Não usa credenciais AWS: só valida o código.
+
+---
+
 ## Como a API real entraria
 
 O `deployment.yaml` usa a imagem oficial `tomcat:10.1-jdk17`, que segura o lugar da API. Para a API de verdade:
@@ -217,7 +225,7 @@ As variáveis `DB_HOST`, `DB_PORT`, `DB_NAME`, `DB_USER` e `DB_PASSWORD` precisa
 2. **Monitoramento:** Prometheus, Grafana e alertas, via `kube-prometheus-stack`.
 3. **Health check real:** trocar a probe TCP por `httpGet` num endpoint de saúde da API.
 
-**Também:** imagem da API real no ECR, state remoto do Terraform no S3, pipeline no GitHub Actions, autoscaler para os nós e teste em cluster real.
+**Também:** imagem da API real no ECR, state remoto do Terraform no S3, autoscaler para os nós e teste em cluster real.
 
 ---
 
@@ -225,8 +233,8 @@ As variáveis `DB_HOST`, `DB_PORT`, `DB_NAME`, `DB_USER` e `DB_PASSWORD` precisa
 
 Usei a IA como professora e revisora: antes de cada parte, ela explicava o conceito com analogias e me passava um molde. Eu escrevia o código, rodava `fmt`/`validate` e mandava o resultado para revisão.
 
-- **Escritos por mim com moldes e revisão:** `versions.tf`, `vpc.tf`, `eks.tf`, `rds.tf`, `namespace.yaml`, `configmap.yaml`, `outputs.tf`.
-- **Vieram prontos da IA (revisei e estudei):** `secret.example.yaml`, `deployment.yaml`, `service.yaml`, `ingress.yaml`, o diagrama Mermaid e a redação deste README, montada a partir das minhas respostas.
+- **Escritos por mim com moldes e revisão:** `versions.tf`, `vpc.tf`, `eks.tf`, `rds.tf`, `namespace.yaml`, `configmap.yaml`.
+- **Vieram prontos da IA (revisei e estudei):** `outputs.tf`, `secret.example.yaml`, `deployment.yaml`, `service.yaml`, `ingress.yaml`, `validate.yml`, o diagrama Mermaid e a redação deste README, montada a partir das minhas respostas.
 - **Checagem na documentação oficial:** algumas informações não batiam. Exemplos: o módulo EKS v21 mudou nomes de campos, e a versão 1.33 do Kubernetes já estava fora de suporte. Conferi na documentação da AWS e do Terraform antes de decidir.
 - **Erros que a revisão pegou:** sintaxe de HCL e YAML, tags diferentes entre arquivos e o Security Group errado no RDS.
 - **Minhas decisões:** região, NAT único, versão 1.36, economia em homologação e prioridade do que ficou de fora.
